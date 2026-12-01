@@ -1,0 +1,44 @@
+/* src/components/Skeleton/ProductSkeleton.css */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding-bottom: 16px;
+}
+
+.skeleton-box {
+  background: linear-gradient(90deg, #f0f0f5 25%, #e4e4ec 50%, #f0f0f5 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-card__img {
+  aspect-ratio: 3 / 4;
+  border-radius: 0;
+  margin-bottom: 12px;
+}
+
+.skeleton-card__line {
+  height: 16px;
+  margin: 0 14px 10px;
+}
+
+.skeleton-card__line--short {
+  width: 50%;
+}
+
+.skeleton-card__btn {
+  height: 38px;
+  margin: 14px 14px 0;
+  border-radius: var(--radius-md);
+}

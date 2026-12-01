@@ -1,20 +1,14 @@
 // src/App.jsx
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import { Header } from "./components/Header/Header";
-import { ProductCard } from "./components/ProductCard/ProductCard";
-import { fetchProducts } from "./api/productsApi";
-import { useCart } from "./context/CartContext";
+import { CatalogPage } from "./pages/CatalogPage";
 import { CartPage } from "./pages/CartPage";
+import { useCart } from "./context/CartContext";
 
 function App() {
-  const [products, setProducts] = useState(new Array());
   const [searchQuery, setSearchQuery] = useState("");
-  const { summary, addItem, increment, decrement, getItemQuantity } = useCart();
-
-  useEffect(() => {
-    fetchProducts(20).then(setProducts).catch(console.error);
-  }, new Array());
+  const { summary } = useCart();
 
   return (
     <>
@@ -26,29 +20,7 @@ function App() {
 
       <main className="container" style={{ padding: "24px 16px" }}>
         <Routes>
-          <Route
-            path="/"
-            element={
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-                  gap: "20px",
-                }}
-              >
-                {products.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    quantity={getItemQuantity(product.id)}
-                    onAdd={addItem}
-                    onIncrement={increment}
-                    onDecrement={decrement}
-                  />
-                ))}
-              </div>
-            }
-          />
+          <Route path="/" element={<CatalogPage searchQuery={searchQuery} />} />
           <Route path="/cart" element={<CartPage />} />
         </Routes>
       </main>
