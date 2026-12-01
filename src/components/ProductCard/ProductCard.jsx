@@ -1,12 +1,14 @@
 // src/components/ProductCard/ProductCard.jsx
 import { Link } from "react-router-dom";
-import { Star } from "lucide-react";
+import { Star, Heart } from "lucide-react";
 import { formatPrice, pluralizeReviews } from "../../utils/formatters";
 import "./ProductCard.css";
 
 export const ProductCard = ({
   product,
   quantity = 0,
+  isFavorite = false,
+  onToggleFavorite,
   onAdd,
   onIncrement,
   onDecrement,
@@ -19,13 +21,20 @@ export const ProductCard = ({
           alt={product.title}
           className="product-card__image"
           loading="lazy"
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = `https://loremflickr.com{encodeURIComponent(
-            product.categorySlug
-            )}?lock=${product.id}`;
-          }}
         />
+
+        <button
+          type="button"
+          className={`product-card__fav-btn ${isFavorite ? "active" : ""}`}
+          title={isFavorite ? "Убрать из избранного" : "В избранное"}
+          onClick={(e) => {
+            e.preventDefault();
+            onToggleFavorite(product.id);
+          }}
+        >
+          <Heart size={18} fill={isFavorite ? "currentColor" : "none"} />
+        </button>
+
         {product.discount > 0 && (
           <span className="product-card__discount">-{product.discount}%</span>
         )}

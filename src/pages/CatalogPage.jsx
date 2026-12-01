@@ -14,16 +14,22 @@ export const CatalogPage = ({ searchQuery }) => {
   const [error, setError] = useState(null);
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const { addItem, increment, decrement, getItemQuantity } = useCart();
+  const {
+    addItem,
+    increment,
+    decrement,
+    getItemQuantity,
+    toggleFavorite,
+    isFavorite,
+  } = useCart();
 
-  // Читаем параметры из URL
   const selectedCategory = searchParams.get("category") || "all";
   const minPrice = searchParams.get("minPrice") || "";
   const maxPrice = searchParams.get("maxPrice") || "";
   const onlyHighRating = searchParams.get("rating") === "4.5";
+  const onlyFavorites = searchParams.get("favorites") === "true";
   const sortBy = searchParams.get("sort") || "popular";
 
-  // Применяем debounce к поисковой строке из Header
   const debouncedSearch = useDebounce(searchQuery, 350);
 
   useEffect(() => {
@@ -37,7 +43,6 @@ export const CatalogPage = ({ searchQuery }) => {
       .finally(() => setIsLoading(false));
   }, new Array());
 
-  // Удобная функция для обновления URL-параметров без потери остальных
   const updateParam = (key, value) => {
     const nextParams = new URLSearchParams(searchParams);
     if (!value || value === "all" || value === "popular") {
@@ -52,7 +57,6 @@ export const CatalogPage = ({ searchQuery }) => {
     setSearchParams(new URLSearchParams());
   };
 
-  // Собираем список уникальных категорий из загруженных товаров
   const categories = useMemo(() => {
     const map = new Map();
     products.forEach((p) => {
@@ -63,34 +67,31 @@ export const CatalogPage = ({ searchQuery }) => {
     return Array.from(map.entries());
   }, [products]);
 
-  // Фильтрация и сортировка товаров
   const filteredProducts = useMemo(() => {
     const query = debouncedSearch.trim().toLowerCase();
 
     return products
       .filter((product) => {
-        // Поиск по названию или бренду
+        if (onlyFavorites && !isFavorite(product.id)) {
+          return false;
+        }
         if (query) {
           const matchTitle = product.title.toLowerCase().includes(query);
           const matchBrand = product.brand.toLowerCase().includes(query);
           if (!matchTitle && !matchBrand) return false;
         }
-        // Категория
         if (
           selectedCategory !== "all" &&
           product.categorySlug !== selectedCategory
         ) {
           return false;
         }
-        // Цена от
         if (minPrice && product.price < Number(minPrice)) {
           return false;
         }
-        // Цена до
         if (maxPrice && product.price > Number(maxPrice)) {
           return false;
         }
-        // Высокий рейтинг
         if (onlyHighRating && product.rating < 4.5) {
           return false;
         }
@@ -117,6 +118,8 @@ export const CatalogPage = ({ searchQuery }) => {
     minPrice,
     maxPrice,
     onlyHighRating,
+    onlyFavorites,
+    isFavorite,
     sortBy,
   ]);
 
@@ -138,8 +141,21 @@ export const CatalogPage = ({ searchQuery }) => {
 
   return (
     <div className="catalog-layout">
-      {/* Сайдбар с фильтрами */}
       <aside className="filters-panel">
+        <div className="filters-group">
+          <h3 className="filters-group__title">Подборки</h3>
+          <label className="filters-option">
+            <input
+              type="checkbox"
+              checked={onlyFavorites}
+              onChange={(e) =>
+                updateParam("favorites", e.target.checked ? "true" : "")
+              }
+            />
+            <span>Только избранное</span>
+          </label>
+        </div>
+
         <div className="filters-group">
           <h3 className="filters-group__title">Цена, ₽</h3>
           <div className="filters-prices">
@@ -210,7 +226,6 @@ export const CatalogPage = ({ searchQuery }) => {
         </button>
       </aside>
 
-      {/* Основная область: сортировка + сетка */}
       <div>
         <div className="catalog-toolbar">
           <span className="catalog-toolbar__count">
@@ -261,6 +276,8 @@ export const CatalogPage = ({ searchQuery }) => {
                 key={product.id}
                 product={product}
                 quantity={getItemQuantity(product.id)}
+                isFavorite={isFavorite(product.id)}
+                onToggleFavorite={toggleFavorite}
                 onAdd={addItem}
                 onIncrement={increment}
                 onDecrement={decrement}

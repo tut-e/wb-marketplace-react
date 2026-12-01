@@ -10,17 +10,22 @@ import {
 const CartContext = createContext(null);
 const STORAGE_KEY = "wb_store_cart_v1";
 
-// Начальное состояние с загрузкой из localStorage
 const getInitialState = () => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : { items: new Array() };
+    if (!saved) {
+      return { items: new Array(), favorites: new Array() };
+    }
+    const parsed = JSON.parse(saved);
+    return {
+      items: parsed.items || new Array(),
+      favorites: parsed.favorites || new Array(),
+    };
   } catch {
-    return { items: new Array() };
+    return { items: new Array(), favorites: new Array() };
   }
 };
 
-// Редьюсер для предсказуемого управления состоянием
 const cartReducer = (state, action) => {
   switch (action.type) {
     case "ADD_ITEM": {
@@ -42,7 +47,7 @@ const cartReducer = (state, action) => {
         items: state.items.concat({
           ...action.payload,
           quantity: 1,
-          selected: true, // По умолчанию новый товар выбран для заказа
+          selected: true,
         }),
       };
     }
@@ -99,6 +104,16 @@ const cartReducer = (state, action) => {
         items: state.items.filter((item) => !item.selected),
       };
 
+    case "TOGGLE_FAVORITE": {
+      const exists = state.favorites.includes(action.payload);
+      return {
+        ...state,
+        favorites: exists
+          ? state.favorites.filter((id) => id !== action.payload)
+          : state.favorites.concat(action.payload),
+      };
+    }
+
     default:
       return state;
   }
@@ -107,12 +122,10 @@ const cartReducer = (state, action) => {
 export const CartProvider = ({ children }) => {
   const [state, dispatch] = useReducer(cartReducer, null, getInitialState);
 
-  // Синхронизация с localStorage при каждом изменении
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }, [state]);
 
-  // Вычисляемые итоговые значения (мемоизируем для производительности)
   const summary = useMemo(() => {
     const totalCount = state.items.reduce(
       (sum, item) => sum + item.quantity,
@@ -144,7 +157,6 @@ export const CartProvider = ({ children }) => {
     };
   }, [state.items]);
 
-  // Удобные методы для компонентов
   const addItem = (product) => dispatch({ type: "ADD_ITEM", payload: product });
   const increment = (id) => dispatch({ type: "INCREMENT", payload: id });
   const decrement = (id) => dispatch({ type: "DECREMENT", payload: id });
@@ -152,6 +164,10 @@ export const CartProvider = ({ children }) => {
   const toggleSelect = (id) => dispatch({ type: "TOGGLE_SELECT", payload: id });
   const toggleSelectAll = () => dispatch({ type: "TOGGLE_SELECT_ALL" });
   const clearSelected = () => dispatch({ type: "CLEAR_SELECTED" });
+
+  const toggleFavorite = (id) =>
+    dispatch({ type: "TOGGLE_FAVORITE", payload: id });
+  const isFavorite = (id) => state.favorites.includes(id);
 
   const getItemQuantity = (id) => {
     const found = state.items.find((item) => item.id === id);
@@ -162,6 +178,7 @@ export const CartProvider = ({ children }) => {
     <CartContext.Provider
       value={{
         items: state.items,
+        favorites: state.favorites,
         summary,
         addItem,
         increment,
@@ -170,6 +187,8 @@ export const CartProvider = ({ children }) => {
         toggleSelect,
         toggleSelectAll,
         clearSelected,
+        toggleFavorite,
+        isFavorite,
         getItemQuantity,
       }}
     >
@@ -178,7 +197,6 @@ export const CartProvider = ({ children }) => {
   );
 };
 
-// Кастомный хук для удобного доступа к корзине
 export const useCart = () => {
   const context = useContext(CartContext);
   if (!context) {

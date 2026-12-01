@@ -9,7 +9,7 @@ import { useCart } from "./context/CartContext";
 
 function App() {
   const [searchQuery, setSearchQuery] = useState("");
-  const { summary } = useCart();
+  const { summary, favorites } = useCart();
 
   return (
     <>
@@ -17,6 +17,7 @@ function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         cartCount={summary.totalCount}
+        favoritesCount={favorites.length}
       />
 
       <main className="container" style={{ padding: "24px 16px" }}>
