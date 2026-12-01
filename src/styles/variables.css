@@ -1,0 +1,31 @@
+/* src/styles/variables.css */
+:root {
+  /* Фирменные цвета WB */
+  --color-primary: #cb11ab;
+  --color-primary-hover: #a60d8c;
+  --color-primary-light: #f9e6f6;
+  --gradient-header: linear-gradient(90deg, #cb11ab 0%, #481173 100%);
+
+  --bg-page: #f6f6f9;
+  --bg-card: #ffffff;
+  --bg-input: rgba(255, 255, 255, 0.2);
+  --bg-input-focus: #ffffff;
+
+  --text-main: #242424;
+  --text-secondary: #868695;
+  --text-inverse: #ffffff;
+
+  --color-discount: #ff4b55;
+  --color-rating: #ffb800;
+  --color-success: #00a859;
+
+  --border-color: #e8e8f0;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 8px 24px rgba(203, 17, 171, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --container-width: 1360px;
+}
