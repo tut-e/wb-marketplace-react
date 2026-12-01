@@ -1,5 +1,4 @@
-<!-- public/favicon.svg -->
-<svg xmlns="http://w3.org" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
     <defs>
         <linearGradient id="wb" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#cb11ab" />
@@ -7,6 +6,10 @@
         </linearGradient>
     </defs>
     <rect width="64" height="64" rx="16" fill="url(#wb)" />
-    <text x="32" y="43" font-family="sans-serif" font-size="28" font-weight="800" fill="#ffffff"
+    <text x="32" y="43"
+        font-family="sans-serif"
+        font-size="28"
+        font-weight="800"
+        fill="#ffffff"
         text-anchor="middle">WB</text>
 </svg>
