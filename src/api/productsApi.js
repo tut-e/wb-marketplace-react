@@ -1,6 +1,6 @@
 // src/api/productsApi.js
 const BASE_URL = "https://dummyjson.com";
-const RUB_RATE = 92; // Условный курс для реалистичных цен в рублях
+const RUB_RATE = 92;
 
 const CATEGORY_MAP = {
   smartphones: "Смартфоны",
@@ -25,7 +25,6 @@ const CATEGORY_MAP = {
   lighting: "Освещение",
 };
 
-// Адаптер: превращаем сырой объект API в удобную модель для нашего UI
 const mapProduct = (item) => {
   const currentPrice = Math.round(item.price * RUB_RATE);
   const discount = Math.round(item.discountPercentage || 10);
@@ -43,9 +42,9 @@ const mapProduct = (item) => {
     discount,
     rating: Number(item.rating.toFixed(1)),
     reviewsCount: item.reviews ? item.reviews.length * 14 + item.id : 12,
-    reviews: item.reviews || [],
+    reviews: item.reviews || new Array(),
     thumbnail: item.thumbnail,
-    images: item.images || [item.thumbnail],
+    images: item.images || new Array(item.thumbnail),
     stock: item.stock,
   };
 };

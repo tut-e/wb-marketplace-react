@@ -19,6 +19,12 @@ export const ProductCard = ({
           alt={product.title}
           className="product-card__image"
           loading="lazy"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = `https://loremflickr.com{encodeURIComponent(
+            product.categorySlug
+            )}?lock=${product.id}`;
+          }}
         />
         {product.discount > 0 && (
           <span className="product-card__discount">-{product.discount}%</span>
