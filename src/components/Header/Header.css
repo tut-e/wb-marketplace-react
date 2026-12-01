@@ -1,0 +1,126 @@
+/* src/components/Header/Header.css */
+.header {
+  background: var(--gradient-header);
+  color: var(--text-inverse);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 14px 0;
+  box-shadow: 0 4px 20px rgba(72, 17, 115, 0.25);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header__logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-transform: lowercase;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.header__logo:hover {
+  opacity: 0.9;
+}
+
+.header__search {
+  flex: 1;
+  max-width: 720px;
+  position: relative;
+}
+
+.header__search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 44px 0 18px;
+  border-radius: var(--radius-full);
+  border: none;
+  background-color: var(--bg-input);
+  color: var(--text-inverse);
+  font-size: 15px;
+  outline: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.header__search-input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.header__search-input:focus {
+  background-color: var(--bg-input-focus);
+  color: var(--text-main);
+}
+
+.header__search-input:focus::placeholder {
+  color: var(--text-secondary);
+}
+
+.header__search-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}
+
+.header__search-input:focus + .header__search-icon {
+  color: var(--color-primary);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header__action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.header__action-btn:hover {
+  color: var(--text-inverse);
+}
+
+.header__badge {
+  position: absolute;
+  top: -6px;
+  right: 2px;
+  background-color: var(--color-discount);
+  color: var(--text-inverse);
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .header__inner {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header__search {
+    order: 3;
+    min-width: 100%;
+  }
+}
