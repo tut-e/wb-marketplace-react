@@ -1,5 +1,6 @@
 // src/api/mockProducts.js
-const imgUrl = (fileName) => `/images/${fileName}.jpg`;
+const imgUrl = (fileName) =>
+  `${import.meta.env.BASE_URL}images/${fileName}.jpg`;
 
 export const MOCK_PRODUCTS = new Array(
   {
