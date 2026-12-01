@@ -4,21 +4,23 @@ import { Routes, Route } from "react-router-dom";
 import { Header } from "./components/Header/Header";
 import { ProductCard } from "./components/ProductCard/ProductCard";
 import { fetchProducts } from "./api/productsApi";
+import { useCart } from "./context/CartContext";
 
 function App() {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState(new Array());
   const [searchQuery, setSearchQuery] = useState("");
+  const { summary, addItem, increment, decrement, getItemQuantity } = useCart();
 
   useEffect(() => {
     fetchProducts(20).then(setProducts).catch(console.error);
-  }, []);
+  }, new Array());
 
   return (
     <>
       <Header
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        cartCount={0}
+        cartCount={summary.totalCount}
       />
 
       <main className="container" style={{ padding: "24px 16px" }}>
@@ -37,10 +39,10 @@ function App() {
                   <ProductCard
                     key={product.id}
                     product={product}
-                    quantity={0}
-                    onAdd={() => {}}
-                    onIncrement={() => {}}
-                    onDecrement={() => {}}
+                    quantity={getItemQuantity(product.id)}
+                    onAdd={addItem}
+                    onIncrement={increment}
+                    onDecrement={decrement}
                   />
                 ))}
               </div>
