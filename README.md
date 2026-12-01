@@ -1,16 +1,34 @@
-# React + Vite
+# Wildberries Clone — E-Commerce Marketplace SPA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![React](https://shields.io/badge/React-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![JavaScript](https://shields.io/badge/JavaScript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+![CSS3](https://shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
+![Vite](https://shields.io/badge/Vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![React Router](https://shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
 
-Currently, two official plugins are available:
+Современное одностраничное приложение (SPA) интернет-магазина, вдохновлённое дизайн-системой Wildberries. Реализовано на чистом JavaScript и React с фокусом на производительность, чистую архитектуру и UX.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Функциональность
 
-## React Compiler
+- **Каталог товаров:** адаптивная сетка карточек, отображение скидок, рейтингов и склонение отзывов, Skeleton-заглушки при загрузке.
+- **Умный поиск и фильтрация:** живой поиск по названию и бренду с оптимизацией через кастомный хук `useDebounce`, фильтрация по категориям, диапазону цен и высокому рейтингу.
+- **Сортировка и URL-синхронизация:** все активные фильтры и сортировка сохраняются в `URLSearchParams`, позволяя делиться ссылкой на подборку.
+- **Детальная страница товара:** галерея изображений с переключением миниатюр, описание, характеристики и отзывы покупателей.
+- **Корзина и оформление заказа:** управление состоянием через `Context API + useReducer`, персистентность в `localStorage`, выборочный заказ позиций чекбоксами, автоматический расчёт скидки и модальное окно оформления с валидацией.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Стек технологий
 
-## Expanding the ESLint configuration
+- **React 18** (Hooks: `useReducer`, `useMemo`, `useEffect`, кастомные хуки)
+- **JavaScript (ES6+)**
+- **React Router DOM** (клиентский роутинг и работа с `useSearchParams`)
+- **CSS3** (CSS Variables, CSS Grid, Flexbox, адаптивная вёрстка)
+- **Vite** + **Lucide React**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Запуск проекта локально
+
+```bash
+git clone https://github.com/tut-e/wb-marketplace-react
+cd wb-marketplace-react
+npm install
+npm run dev
+```
