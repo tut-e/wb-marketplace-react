@@ -5,6 +5,7 @@ import { Header } from "./components/Header/Header";
 import { ProductCard } from "./components/ProductCard/ProductCard";
 import { fetchProducts } from "./api/productsApi";
 import { useCart } from "./context/CartContext";
+import { CartPage } from "./pages/CartPage";
 
 function App() {
   const [products, setProducts] = useState(new Array());
@@ -48,6 +49,7 @@ function App() {
               </div>
             }
           />
+          <Route path="/cart" element={<CartPage />} />
         </Routes>
       </main>
     </>
