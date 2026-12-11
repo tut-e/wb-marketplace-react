@@ -1,14 +1,14 @@
 # Wildberries Clone — E-Commerce Marketplace SPA
 
-![React](https://shields.io/badge/React-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
-![JavaScript](https://shields.io/badge/JavaScript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
-![CSS3](https://shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![Vite](https://shields.io/badge/Vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
-![React Router](https://shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
+![React](https://img.shields.io/badge/React-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+![CSS3](https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
 
 Современное одностраничное приложение (SPA) маркетплейса, вдохновлённое дизайн-системой и пользовательским опытом **Wildberries**. Проект разработан на чистом JavaScript и React с акцентом на модульную архитектуру, оптимизацию рендеринга и удобный UX без подключения тяжёлых UI-библиотек.
 
-🔗 **[Открыть Live Demo на GitHub Pages](https://tut-e.github.io/wb-marketplace-react/)**
+🔗 **[Открыть Live Demo на Versel](https://wb-marketplace-react.vercel.app/)**
 
 ---
 
